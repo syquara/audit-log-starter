@@ -23,9 +23,9 @@
 
 	<developers>
 		<developer>
-			<id>syquara</id>
-			<name>syquara</name>
-			<url>https://github.com/syquara</url>
+		    <id>syquara</id>
+		    <name>Daniel Siquara</name>
+		    <url>https://github.com/syquara</url>
 		</developer>
 	</developers>
 
@@ -44,6 +44,9 @@
 		<jackson-bom.version>2.21.8</jackson-bom.version>
 		<log4j2.version>2.26.1</log4j2.version>
 		<mockito.version>5.17.0</mockito.version>
+		<maven.compiler.release>21</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
 
 	<dependencyManagement>
@@ -159,8 +162,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.11.0</version>
 				<configuration>
-					<source>${maven.compiler.source}</source>
-					<target>${maven.compiler.target}</target>
+					<release>${maven.compiler.release}</release>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.projectlombok</groupId>
@@ -213,7 +215,9 @@
 							<execution>
 								<id>sign-artifacts</id>
 								<phase>verify</phase>
-								<goals><goal>sign</goal></goals>
+								<goals>
+									<goal>sign</goal>
+								</goals>
 							</execution>
 						</executions>
 					</plugin>
