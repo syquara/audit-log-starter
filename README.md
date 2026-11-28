@@ -1,5 +1,10 @@
 # audit-log-starter
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.siquaras/audit-log-starter)](https://central.sonatype.com/artifact/com.siquaras/audit-log-starter)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Java](https://img.shields.io/badge/Java-21%2B-orange.svg)](https://www.oracle.com/java/)
+[![Build](https://github.com/syquara/audit-log-starter/actions/workflows/maven.yml/badge.svg)](https://github.com/syquara/audit-log-starter/actions/workflows/maven.yml)
+
 `audit-log-starter` is a Spring Boot library that records structured audit events for business methods annotated with `@AuditLog`. It intercepts method execution, collects the configured operation data, and writes a JSON event to the application's SLF4J logger.
 
 > **Version:** `0.2.2`  
@@ -25,7 +30,7 @@ When an audited method throws, the starter publishes a failure event and rethrow
 |---|---|
 | Java | 21 or later |
 | Maven | 3.6.3 or later recommended |
-| Spring Boot | 3.x; starter dependencies are managed with 3.5.16 |
+| Spring Boot | 3.5.x (dependency management based on 3.5.16) |
 | Spring Web | Required |
 | Spring AOP | Required |
 | Jackson Databind | Jackson 2 (`com.fasterxml.jackson.databind.ObjectMapper`) |
@@ -36,7 +41,10 @@ The starter pins Tomcat `10.1.62`, Jackson `2.21.8`, and Log4j `2.26.1` to addre
 
 ## Installation
 
-Once version `0.2.2` is available from Maven Central, add this dependency:
+Version `0.2.2` is available from Maven Central. Add this dependency to your project:
+
+**Maven Central:**  
+https://central.sonatype.com/artifact/com.siquaras/audit-log-starter/0.2.2
 
 ```xml
 <dependency>
