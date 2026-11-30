@@ -22,7 +22,7 @@ class MaskUtilitiesTest {
     static void loadConfiguredSensitiveField() throws Exception {
         ResourceLoader loader = mock(ResourceLoader.class);
         Resource resource = mock(Resource.class);
-        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.txt");
+        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.properties");
         doReturn(new ByteArrayInputStream("private-key\n".getBytes(StandardCharsets.UTF_8))).when(resource).getInputStream();
         new LoadSensitiveFields(loader).init();
     }

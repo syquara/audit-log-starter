@@ -15,8 +15,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import com.siquaras.auditlog.model.CapturedApiLogEvent;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.dto.CapturedApiLogRecord;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
 
 class ApiExceptionCaptureManagerTest {
     private final ApiExceptionCaptureManager manager = new ApiExceptionCaptureManager();

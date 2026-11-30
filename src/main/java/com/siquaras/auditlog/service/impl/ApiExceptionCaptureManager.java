@@ -1,4 +1,4 @@
-package com.siquaras.auditlog.service;
+package com.siquaras.auditlog.service.impl;
 
 import java.time.Instant;
 import java.util.ArrayList;

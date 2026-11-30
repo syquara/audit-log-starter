@@ -20,7 +20,7 @@ class LoadSensitiveFieldsTest {
     void loadsNormalizesAndExposesSensitiveFieldsAsReadOnly() throws Exception {
         ResourceLoader loader = mock(ResourceLoader.class);
         Resource resource = mock(Resource.class);
-        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.txt");
+        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.properties");
         doReturn(new ByteArrayInputStream("  ChavE-Privada  \n\naccess_token\n".getBytes(StandardCharsets.UTF_8)))
                 .when(resource).getInputStream();
 
@@ -38,7 +38,7 @@ class LoadSensitiveFieldsTest {
     void toleratesMissingResource() throws Exception {
         ResourceLoader loader = mock(ResourceLoader.class);
         Resource resource = mock(Resource.class);
-        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.txt");
+        doReturn(resource).when(loader).getResource("classpath:sensitive_fields.properties");
         doReturnThrowingIOException(resource);
 
         new LoadSensitiveFields(loader).loadSensitiveFields();

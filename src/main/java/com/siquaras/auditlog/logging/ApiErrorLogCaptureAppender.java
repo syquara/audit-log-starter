@@ -6,8 +6,8 @@ import org.springframework.context.ApplicationEventPublisher;
 
 import com.siquaras.auditlog.model.ApiLogCapturedEvent;
 import com.siquaras.auditlog.model.CapturedApiLogEvent;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.resolver.LogEventSourceResolver;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;

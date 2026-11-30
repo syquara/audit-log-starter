@@ -11,8 +11,8 @@ import java.util.UUID;
 import org.h2.jdbcx.JdbcDataSource;
 
 import com.siquaras.auditlog.model.CapturedApiLogEvent;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.dto.CapturedApiLogRecord;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 

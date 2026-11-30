@@ -14,8 +14,8 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.PayloadApplicationEvent;
 
 import com.siquaras.auditlog.model.ApiLogCapturedEvent;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.dto.CapturedApiLogRecord;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.logging.ApiErrorLogCaptureAppender;
 
 import ch.qos.logback.classic.Level;
