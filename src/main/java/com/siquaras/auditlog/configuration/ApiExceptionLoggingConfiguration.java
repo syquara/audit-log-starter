@@ -11,8 +11,8 @@ import org.springframework.context.annotation.Import;
 
 import com.siquaras.auditlog.controller.ApiExceptionCaptureController;
 import com.siquaras.auditlog.logging.ApiErrorLogCaptureAppenderRegistrar;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
 import com.siquaras.auditlog.resolver.ApiExceptionLoggingResolver;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 
 /**
  * Auto-configuration for runtime-controlled passive API exception logging.

@@ -6,7 +6,7 @@ import ch.qos.logback.classic.spi.StackTraceElementProxy;
 import java.util.Map;
 
 import com.siquaras.auditlog.logging.ApiErrorLogCaptureAppender;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
 
 /** Resolves the application class and method that produced a log event. */
 public final class LogEventSourceResolver {

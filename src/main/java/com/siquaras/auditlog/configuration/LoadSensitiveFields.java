@@ -22,6 +22,8 @@ public class LoadSensitiveFields {
 	
 	private final ResourceLoader resourceLoader;
 
+	private static final String ARCHIVE_NAME =  "sensitive_fields.properties";
+	
 	public LoadSensitiveFields(ResourceLoader resourceLoader) {
         this.resourceLoader = resourceLoader;
     }
@@ -32,7 +34,7 @@ public class LoadSensitiveFields {
     }
 
 	public void loadSensitiveFields() {
-		Resource resource = resourceLoader.getResource("classpath:sensitive_fields.txt");
+		Resource resource = resourceLoader.getResource("classpath:" + ARCHIVE_NAME);
 
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(resource.getInputStream()))) {
 			
@@ -41,8 +43,7 @@ public class LoadSensitiveFields {
 						  .filter(s -> !s.isBlank())
 						  .forEach(sensitiveFields::add);
 		} catch (IOException e) {
-			log.error("sensitive_fields.txt is missing from the classpath; create the file with the fields to mask.");
-			log.error("Failed to load sensitive fields.", e);
+			log.error("Failed to load " + ARCHIVE_NAME + " is missing from the classpath; create the file with the fields to mask.", e);
 		}
 	}
 

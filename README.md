@@ -7,7 +7,7 @@
 
 `audit-log-starter` is a Spring Boot library that records structured audit events for business methods annotated with `@AuditLog`. It intercepts method execution, collects the configured operation data, and writes a JSON event to the application's SLF4J logger.
 
-> **Version:** `0.2.2`  
+> **Version:** `0.2.3`  
 > **Group ID:** `com.siquaras`  
 > **Artifact ID:** `audit-log-starter`
 
@@ -41,16 +41,16 @@ The starter pins Tomcat `10.1.62`, Jackson `2.21.8`, and Log4j `2.26.1` to addre
 
 ## Installation
 
-Version `0.2.2` is available from Maven Central. Add this dependency to your project:
+Version `0.2.3` is available from Maven Central. Add this dependency to your project:
 
 **Maven Central:**  
-https://central.sonatype.com/artifact/com.siquaras/audit-log-starter/0.2.2
+https://central.sonatype.com/artifact/com.siquaras/audit-log-starter/0.2.3
 
 ```xml
 <dependency>
     <groupId>com.siquaras</groupId>
     <artifactId>audit-log-starter</artifactId>
-    <version>0.2.2</version>
+    <version>0.2.3</version>
 </dependency>
 ```
 
@@ -74,7 +74,7 @@ No component scan for the starter's internal packages is required. The temporary
 
 ### Sensitive fields
 
-Create `src/main/resources/sensitive_fields.txt` in the consuming application and add one field name per line. Names are normalized before matching: accents, spaces, underscores, and hyphens are removed, and letters are converted to lowercase.
+Create `src/main/resources/sensitive_fields.properties` in the consuming application and add one field name per line. Names are normalized before matching: accents, spaces, underscores, and hyphens are removed, and letters are converted to lowercase.
 
 ```text
 password
@@ -238,6 +238,12 @@ mvn test
 Tests use JUnit 5 and Mockito. JaCoCo writes its report to `target/site/jacoco/index.html`. Temporary capture uses JDBC with an in-memory H2 database; no ORM entity package is used.
 
 ## Version history
+
+### 0.2.3
+
+- Added spring-actuator
+- The sensitive_fields file now uses only the '.properties' extension
+- Added a message to the startup log indicating that endpoints are available within the library. E.g., "Exposing 4 endpoints beneath base path '/auditLog'"
 
 ### 0.2.2
 

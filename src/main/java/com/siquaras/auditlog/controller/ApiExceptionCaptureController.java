@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager.Settings;
 import com.siquaras.auditlog.dto.CapturedApiLogRecord;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager.Settings;
 import com.siquaras.auditlog.dto.CaptureRequest;
 import com.siquaras.auditlog.dto.CaptureStatus;
 

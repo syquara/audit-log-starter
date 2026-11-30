@@ -8,7 +8,8 @@ import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.siquaras.auditlog.service.ApiExceptionCaptureManager;
+import com.siquaras.auditlog.service.impl.ApiExceptionCaptureManager;
+import com.siquaras.auditlog.util.Constants;
 
 import java.util.Map;
 
@@ -48,9 +49,9 @@ public class ApiExceptionLoggingResolver implements HandlerExceptionResolver, Or
         Map<String, String> previousMdc = MDC.getCopyOfContextMap();
         try {
             String handlerName = resolveHandlerName(handler);
-            String method = request == null ? "UNKNOWN" : request.getMethod();
-            String path = request == null ? "UNKNOWN" : request.getRequestURI();
-            String requestId = request == null ? "UNKNOWN" : request.getRequestId();
+            String method = request == null ? Constants.UNKNOWN : request.getMethod();
+            String path = request == null ? Constants.UNKNOWN : request.getRequestURI();
+            String requestId = request == null ? Constants.UNKNOWN : request.getRequestId();
             LogEventSourceResolver.Source source = resolveHandlerSource(handler);
 
             MDC.put("audit.request.method", method);
@@ -83,7 +84,7 @@ public class ApiExceptionLoggingResolver implements HandlerExceptionResolver, Or
         if (handler instanceof HandlerMethod handlerMethod) {
             return handlerMethod.getBeanType().getName() + "#" + handlerMethod.getMethod().getName();
         }
-        return handler == null ? "UNKNOWN" : handler.getClass().getName();
+        return handler == null ? Constants.UNKNOWN : handler.getClass().getName();
     }
 
     private static LogEventSourceResolver.Source resolveHandlerSource(Object handler) {
@@ -92,6 +93,6 @@ public class ApiExceptionLoggingResolver implements HandlerExceptionResolver, Or
                     handlerMethod.getBeanType().getName(), handlerMethod.getMethod().getName());
         }
         return new LogEventSourceResolver.Source(
-                handler == null ? "UNKNOWN" : handler.getClass().getName(), "UNKNOWN");
+                handler == null ? Constants.UNKNOWN : handler.getClass().getName(), Constants.UNKNOWN);
     }
 }
